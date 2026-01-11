@@ -1,0 +1,25 @@
+﻿@model EmployeeViewModel
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<br />
+<br />
+
+<div>
+  
+    <partial name="EmployeePartialView\_EmpDetialsDeletePartialView" />
+    <a asp-controller="Employee" asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">Edit</a>
+
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+</div>
+
+
+
+
+
+

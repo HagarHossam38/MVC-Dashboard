@@ -1,0 +1,36 @@
+﻿@model EmployeeViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<br />
+<br />
+
+<form asp-controller="Employee" asp-action="Edit" enctype="multipart/form-data">
+
+    <partial name="\EmployeePartialView\_EmpCreateEditPartialView.cshtml" model="@Model"></partial>
+
+    <input hidden asp-for="ImageName" /> <!--3shan y3rd y recive image name-->
+    <input type="submit" value="Save" class="btn btn-primary" />
+
+
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+
+</form>
+
+
+
+
+
+
+
+@section ValidationSection {
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+}

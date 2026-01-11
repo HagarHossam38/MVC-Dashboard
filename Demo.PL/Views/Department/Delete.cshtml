@@ -1,0 +1,25 @@
+﻿@model DepartmentViewModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<form asp-action="Delete">
+    <partial name="DepartmentPartialView\_DetialsDeletePartialView" model="Model"></partial>
+
+
+
+
+
+    <input type="submit" value="Delete" class="btn btn-danger"></input>
+    <a asp-controller="Department" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+
+</form>
+
+
+
+
+

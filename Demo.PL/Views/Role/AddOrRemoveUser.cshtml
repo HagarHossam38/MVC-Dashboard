@@ -1,0 +1,26 @@
+﻿@model List<UsersInRoleViewModel>
+@{
+    ViewData["Title"] = "AddOrRemoveUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var roleid = ViewData["RoleID"] as string;
+}
+<!--m3ndesh 7aga hena bt_repersent Role 3shan a3rf ageb id bta3ha? el 7al nb3t id by using view Dictionary -->
+<form asp-action="AddOrRemoveUser" asp-route-roleid="@roleid">
+
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        <div class="form-group">
+
+            <input asp-for="@Model[i].IsSelected" />
+            <label asp-for="@Model[i].IsSelected">@Model[i].UserName</label>
+            @*m7tagen n3ml userid & user name 3shan n2dr nst5dmhom fi el action 
+                bs n5lehom hidden
+            *@
+            <input type="hidden" asp-for="@Model[i].UserID" />
+            <input type="hidden" asp-for="@Model[i].UserName" />
+        </div>
+    }
+    <input type="submit" value="Update" class="btn btn-success" />
+    <a asp-action="Edit" asp-route-id="roleid" class="btn btn-light">Cancel</a>
+</form>
+

@@ -1,0 +1,23 @@
+﻿@model EmployeeViewModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+
+<br />
+<br />
+
+<form asp-action="Delete">
+    <partial name="EmployeePartialView\_EmpDetialsDeletePartialView" />
+    <input hidden asp-for="ImageName" /> <!--3shan y3rd y recive image name-->
+    <input type="submit" value="Delete" class="btn btn-danger"></input>
+
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+</form>
+
+
+

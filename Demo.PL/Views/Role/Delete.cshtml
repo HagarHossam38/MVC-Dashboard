@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Delete</h1>
+
+<br />
+
+<form asp-action="Delete">
+    <partial name="\RolePartialView\_RoleDetialsDeletePartialView" />
+
+    <input type="submit" value="Delete" class="btn btn-danger"></input>
+
+    <a asp-controller="Role" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+</form>
+
+
+
+
+
+

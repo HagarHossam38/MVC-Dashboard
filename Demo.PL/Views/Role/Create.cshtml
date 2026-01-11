@@ -1,0 +1,22 @@
+﻿@model RoleViewModel
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+<div class="row">
+    <div class="col-6">
+<form asp-controller="Role" asp-action="Create" enctype="multipart/form-data">
+            <partial name="\RolePartialView\_RoleCreateEditPartialView"></partial>
+    <input type="submit" value="Create" class="btn btn-primary" />
+
+
+    <a asp-controller="Role" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+
+</form>
+    </div>
+</div>
+

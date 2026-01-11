@@ -1,0 +1,28 @@
+﻿@model UserViewModel
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Details</h1>
+
+<br />
+<br />
+
+<div>
+
+    <partial name="UserPartialView\_UserDetialsDeletePartialView" />
+    <a asp-controller="User" asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">Edit</a>
+
+    <a asp-controller="User" asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+</div>
+
+
+
+
+
+
+
+

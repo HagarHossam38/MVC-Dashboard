@@ -1,0 +1,99 @@
+﻿@model IEnumerable<EmployeeViewModel>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Employees</h1>
+<br />
+<br />
+@{
+    if (TempData["Create"]!=null)
+    {
+        <div class="alert-success">
+            @TempData["Create"]
+        </div>
+    } 
+}
+
+<form asp-action="Index" class="m-5">
+    <div class="row">
+        <div class="col-8">
+            <input type="text" name="Searchinput" id="Searchinput" class="form-control" />
+            <!--hn3ml id&name bnfs esm el parameter elly fi Index Action/Method-->
+        </div>
+        <div class="col-4">
+
+            <input type="submit" value="Search" class="btn btn-success" />
+        </div>
+    </div>
+</form>
+<br />
+<br />
+<a asp-controller="Employee" asp-action="Create" class="btn btn-primary">Create Employe </a>
+<br />
+<br />
+@if (Model.Count() > 0)
+{
+    <table class="table table-striped table-hover">
+
+        <thead>
+
+            <tr>
+                <th>@Html.DisplayNameFor(E=>E.Image)</th>
+                <th>@Html.DisplayNameFor(E=>E.Name)</th>
+                <th>@Html.DisplayNameFor(E => E.Age)</th>
+                <th>@Html.DisplayNameFor(E => E.Salary)</th>
+                <th>@Html.DisplayNameFor(E => E.Address)</th>
+                <th>@Html.DisplayNameFor(E => E.Department)</th>
+                <th>@Html.DisplayNameFor(E => E.Phone)</th>
+                <th>@Html.DisplayNameFor(E => E.Email)</th>
+                <th>@Html.DisplayNameFor(E => E.IsActive)</th>
+                <th>@Html.DisplayNameFor(E => E.IsDeleted)</th>
+                <th>@Html.DisplayNameFor(E => E.HiringDate)</th>
+                <th>@Html.DisplayNameFor(E => E.DateOfCreation)</th>
+              
+                
+                <th>Details</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+
+        </thead>
+        <tbody>
+            @foreach (var employee in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="~/files/images/@employee.ImageName" width="75" class="img-fluid rounded-circle" />
+                       
+                        
+                    </td>
+                    <td>@employee.Name</td>
+                    <td>@employee.Age</td>
+                    <td>@Html.DisplayFor(E=>@employee.Salary)</td>
+                    <td>@employee.Address</td>
+                    <td>@employee?.Department?.Name</td>
+                    <td>@employee.Phone</td>
+                    <td>@Html.DisplayFor(E => @employee.Email)</td>
+                    <td>@Html.DisplayFor(E => @employee.IsActive)</td>
+                    <td>@Html.DisplayFor(E => @employee.IsDeleted)</td>
+                    <td>@employee.HiringDate</td>
+                    <td>@employee.DateOfCreation</td>
+
+
+                    <partial name="_ButtonsPartialView" model="@employee.ID.ToString()"></partial>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="mt-4 alert-warning">
+        <h4>There is no Employee</h4>
+
+    </div>
+}
+
+
+
